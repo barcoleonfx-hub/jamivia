@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}/* ---- 3D jar viewer ---- */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}.ing-more{display:inline-flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.5rem;margin-top:1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);border-bottom:1px solid rgba(205,176,122,.35);padding-bottom:.25rem;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.ing-more:hover{color:var(--on-forest);border-color:var(--on-forest)}.ing-more span[aria-hidden]{transition:transform .3s var(--ease-out)}.ing-more:hover span[aria-hidden]{transform:translateX(3px)}
+/* ---- 3D jar viewer ---- */
 .view3d{position:absolute;left:1.4rem;bottom:1.4rem;display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-forest);
   background:rgba(238,235,225,.08);border:1px solid rgba(238,235,225,.28);border-radius:999px;padding:.7rem 1.05rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:background .3s var(--ease),border-color .3s var(--ease),transform .16s var(--ease-out)}
@@ -1052,7 +1054,7 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
     <div class="f-top">
       <div><p class="tag">Foundation<br><em>before intervention.</em></p></div>
       <div><h4>Shop</h4><ul><li><a href="#shop">The Foundation Formula</a></li><li><a href="#shop">Subscriptions</a></li><li><a href="#waitlist">Join the waitlist</a></li><li><a href="#practitioners">Trade</a></li></ul></div>
-      <div><h4>Learn</h4><ul><li><a href="#inside">The formula</a></li><li><a href="#integrity">Batch certificates</a></li><li><a href="#journal">Journal</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#inside">The formula</a></li><li><a href="ingredients/index.html">The six ingredients</a></li><li><a href="#integrity">Batch certificates</a></li><li><a href="#journal">Journal</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="terms.html#delivery">Delivery &amp; returns</a></li><li><a href="terms.html#subscriptions">Subscriptions</a></li><li><a href="mailto:hello@jamivia.com">hello@jamivia.com</a></li><li><a href="terms.html">Terms of sale</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
     <div class="statutory">
@@ -1150,17 +1152,17 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
   /* ---------- Inside the scoop ---------- */
   var SERVING = 11.6, TUB = 348;
   var I = [
-    {id:"gln", name:"L-Glutamine", form:"Free-form amino acid", mg:430.51, c:"--seg-1",
-     text:"The most abundant free amino acid in the human body, and and one of the two largest ingredients in every scoop.", chips:["Taste: faintly chalky"]},
-    {id:"phgg", name:"PHGG", form:"Partially hydrolysed guar gum · <i>Cyamopsis tetragonoloba</i>", mg:430.51, c:"--seg-2", fibre:.85,
+    {id:"gln", slug:"l-glutamine", name:"L-Glutamine", form:"Free-form amino acid", mg:430.51, c:"--seg-1",
+     text:"The most abundant free amino acid in the human body, and one of the two largest ingredients in every scoop.", chips:["Taste: faintly chalky"]},
+    {id:"phgg", slug:"phgg", name:"PHGG", form:"Partially hydrolysed guar gum · <i>Cyamopsis tetragonoloba</i>", mg:430.51, c:"--seg-2", fibre:.85,
      text:"Guar gum from the cluster bean, gently broken into shorter chains so it dissolves almost clear instead of thickening.", chips:["85% fibre","Taste: virtually neutral"]},
-    {id:"gly", name:"Glycine", form:"Amino acid", mg:86.10, c:"--seg-3",
+    {id:"gly", slug:"glycine", name:"Glycine", form:"Amino acid", mg:86.10, c:"--seg-3",
      text:"The smallest amino acid. Its natural, mild sweetness rounds out the blend, so nothing else needs adding.", chips:["Taste: mildly sweet"]},
-    {id:"tau", name:"Taurine", form:"Amino sulfonic acid", mg:43.05, c:"--seg-4",
+    {id:"tau", slug:"taurine", name:"Taurine", form:"Amino sulfonic acid", mg:43.05, c:"--seg-4",
      text:"Found naturally in the body and in foods such as fish and meat.", chips:["Taste: faintly tart"]},
-    {id:"car", name:"L-Carnosine", form:"Dipeptide of beta-alanine and histidine", mg:5.08, c:"--seg-5",
+    {id:"car", slug:"l-carnosine", name:"L-Carnosine", form:"Dipeptide of beta-alanine and histidine", mg:5.08, c:"--seg-5",
      text:"A compound of two amino acids, found naturally in muscle tissue.", chips:["Taste: not noticeable"]},
-    {id:"zn", name:"Zinc", form:"As zinc acetate", mg:1.38, gross:4.75, c:"--seg-6", nrv:10,
+    {id:"zn", slug:"zinc", name:"Zinc", form:"As zinc acetate", mg:1.38, gross:4.75, c:"--seg-6", nrv:10,
      text:"<span class='claim'>Zinc contributes to normal protein synthesis and has a role in the process of cell division.</span>", chips:["160% NRV per scoop"]}
   ];
   var unit = "serving", active = 0;
@@ -1209,7 +1211,8 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
         '<span class="idx label"><i style="background:var('+x.c+')"></i>'+(i+1)+' of 6 · by weight</span>'+
         '<h3>'+x.name+'<small>'+x.form+'</small></h3>'+
         '<p>'+x.text+'</p>'+
-        '<div class="row">'+chips.map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("")+'</div></li>';
+        '<div class="row">'+chips.map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("")+'</div>'+
+        '<a class="ing-more" href="ingredients/'+x.slug+'.html">What it is, where it comes from <span aria-hidden="true">→</span><span class="sr"> about '+x.name.replace(/<[^>]+>/g,"")+'</span></a></li>';
     }).join("");
     observeSteps();
   }

@@ -208,3 +208,10 @@ Priority order. **Owner** says who has to provide it.
 - Footer, privacy and email footers now carry the company name, number and email. The "placeholders" line is gone.
 - Registered office: 271 Preston Road, Harrow, HA3 0PS (on footer, privacy, terms, emails).
 - Assumptions for the client to confirm: delivery free on all UK orders (checkout charges no shipping), Royal Mail tracked or similar, cancellations by email until the Stripe customer portal is turned on.
+
+## Ingredient pages (Dec 2026)
+- `ingredients/` (index + one page per ingredient), built by `tools/ingredients/build.py` from spec JMV02. The builder refuses to build if body copy uses claim words (supports, helps, gut, digest, immune, barrier, prebiotic, energy, sleep, antioxidant, heal, repair, soothe, inflammation…); zinc's authorised wording is the only exception.
+- Each page: what it is, where it comes from (food and commercial manufacture), amount in your diet, why this amount, safety notes, a "why we don't say what it does" note.
+- Linked from each ingredient in the formula dial and the footer ("The six ingredients").
+- Facts to have checked before launch: manufacture routes (fermentation for glutamine, synthesis for glycine, taurine and carnosine) are the industry norm. Confirm G&G's actual suppliers match, and whether the whole formula is vegan. Zinc acetate is ~55 mg per scoop (derived from spec: 4.75 mg/g × 11.6 g).
+- When G&G confirm N-Acetyl Glucosamine, add it here as a seventh page (and check its source/allergen).
