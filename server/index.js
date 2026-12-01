@@ -373,7 +373,10 @@ async function handle(req, res) {
       if (!st.isFile()) return sendRes(res, 404, "Not found");
       const type = TYPES[extname(file).toLowerCase()] || "application/octet-stream";
       const cache = p.startsWith("/img/") ? "public, max-age=604800" : "public, max-age=300";
-      return sendRes(res, 200, method === "HEAD" ? "" : await readFile(file), type, { "Cache-Control": cache });
+      let body = method === "HEAD" ? "" : await readFile(file);
+      const site = (process.env.SITE_URL || "").replace(/\/$/, "");
+      if (body && site && type.startsWith("text/html") && site !== "https://jamivia.onrender.com") body = body.toString("utf8").replaceAll("https://jamivia.onrender.com", site);
+      return sendRes(res, 200, body, type, { "Cache-Control": cache });
     } catch {
       if (path === "/robots.txt") return sendRes(res, 200, "User-agent: *\nDisallow: /admin\n");
       return sendRes(res, 404, "Not found");
