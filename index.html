@@ -4,6 +4,12 @@
   transition:background .3s var(--ease),border-color .3s var(--ease),transform .16s var(--ease-out)}
 .view3d:hover{background:rgba(238,235,225,.16);border-color:var(--gold-soft)}.view3d:active{transform:scale(.97)}
 .view3d svg{width:18px;height:18px;flex:none}
+.hero3d{left:auto;right:max(16px,calc(50% - min(31vw,300px) - 3rem));bottom:clamp(1rem,7svh,4rem);animation:fadeUp3d .8s 1.4s var(--ease-out) both}
+.hero3d::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--gold-soft);opacity:0;animation:ping3d 2.6s 2.4s var(--ease-out) 3}
+@keyframes fadeUp3d{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ping3d{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:640px){.hero3d{right:50%;transform:translateX(50%);bottom:.2rem;animation:none}}
+@media (prefers-reduced-motion:reduce){.hero3d,.hero3d::before{animation:none}}
 .j3d{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--on-forest);
   background:radial-gradient(60% 55% at 50% 46%,rgba(205,176,122,.2),transparent 70%),linear-gradient(180deg,#16301F,var(--forest-deep));overflow:hidden}
 .j3d::backdrop{background:var(--forest-deep)}
@@ -643,6 +649,7 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
   <div class="stage">
     <p class="giant" aria-hidden="true">JAMIVIA</p>
     <img class="jar" src="img/jamivia-jar.webp" alt="Jamivia The Foundation Formula jar, 348 g, 30 servings" width="1424" height="1133">
+    <button class="view3d hero3d" type="button" data-open3d aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4"/><path d="M12 2.5v19"/><path d="M17.5 5.2l1.6-1.4.4 2.1"/></svg>View in 3D</button>
   </div>
   <div class="wrap">
     <div class="hero-bottom">
