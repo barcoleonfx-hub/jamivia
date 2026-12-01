@@ -113,15 +113,14 @@ function shadowTexture() {
   x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
 }
 
-/* ------------------------------------------------------------ the viewer */
-export async function mount(stage, ui) {
+/* ------------------------------------------------------------ the jar (shared) */
+async function build(pixelCap) {
   await Promise.all(['500 40px "Jost"', '400 40px "Jost"', '400 40px "Cormorant Garamond"', 'italic 400 40px "Cormorant Garamond"', '500 40px "Cormorant Garamond"'].map((f) => document.fonts.load(f)));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, pixelCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
-  stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
@@ -164,6 +163,18 @@ export async function mount(stage, ui) {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
   const lidShadow = shadow.clone(); lidShadow.material = shadow.material.clone(); lidShadow.material.opacity = 0; lidShadow.scale.setScalar(0.8); scene.add(lidShadow);
+
+  return { renderer, scene, pm, jar, lid, LID_CLOSED, shadow, lidShadow };
+}
+function dispose(scene, pm, renderer) {
+  scene.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) { for (const k in m.material) if (m.material[k] && m.material[k].isTexture) m.material[k].dispose(); m.material.dispose(); } });
+  pm.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+}
+
+/* ------------------------------------------------------------ the full-screen viewer */
+export async function mount(stage, ui) {
+  const { renderer, scene, pm, jar, lid, LID_CLOSED, shadow, lidShadow } = await build(2);
+  stage.prepend(renderer.domElement);
 
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
   const TAN = Math.tan(THREE.MathUtils.degToRad(13));
@@ -245,8 +256,89 @@ export async function mount(stage, ui) {
   raf = requestAnimationFrame(frame);
 
   return function unmount() {
-    cancelAnimationFrame(raf); ro.disconnect();
-    scene.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) { for (const k in m.material) if (m.material[k] && m.material[k].isTexture) m.material[k].dispose(); m.material.dispose(); } });
-    pm.dispose(); renderer.dispose(); renderer.forceContextLoss(); el.remove();
+    cancelAnimationFrame(raf); ro.disconnect(); dispose(scene, pm, renderer);
+  };
+}
+
+/* ------------------------------------------------------------ the hero jar */
+// Sits exactly where the hero picture is, behind nothing but in front of the giant wordmark.
+// Turns gently, leans towards the mouse, can be dragged, and lifts its lid as the hero scrolls away.
+export async function mountHero(stage, img, { onClick } = {}) {
+  const { renderer, scene, pm, jar, lid, LID_CLOSED } = await build(1.75);
+  const el = renderer.domElement; el.className = "jar3d-hero"; el.setAttribute("aria-hidden", "true");
+  stage.appendChild(el);
+  const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 100);
+  const TAN = Math.tan(THREE.MathUtils.degToRad(11));
+  const JAR_H = 2.385, MID = JAR_H / 2;
+  let W = 1, H = 1, visH = 4, lookY = MID;
+
+  function size() {
+    const r = el.getBoundingClientRect(), ir = img.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    // match the picture: the jar fills ~93% of the image height, centred on it
+    const jarPx = Math.max(120, ir.height * 0.93);
+    // and no wider than the jar in the picture (about 60% of its width), so phones keep the same size
+    const jarPxW = Math.max(80, ir.width * 0.6);
+    visH = Math.max(JAR_H * H / jarPx, (2.1 * W / jarPxW) / (W / H));
+    const offPx = (ir.top + ir.height * 0.5) - (r.top + H / 2);
+    lookY = MID + offPx * visH / H;
+  }
+  const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(img); size();
+
+  /* input: mouse lean, drag to spin (vertical swipes still scroll the page), tap to open the explorer */
+  let mx = 0, my = 0, leanX = 0, leanY = 0, drag = 0, dragV = 0, down = null, moved = 0;
+  const onMove = (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; };
+  addEventListener("pointermove", onMove, { passive: true });
+  // the canvas overflows the hero stage and ignores the pointer; the stage itself is the hit area
+  const hit = stage; hit.style.touchAction = "pan-y"; hit.style.cursor = "grab";
+  hit.addEventListener("pointerdown", (e) => { if (e.target.closest("button,a")) return; down = { x: e.clientX, y: e.clientY, id: e.pointerId }; moved = 0; dragV = 0; });
+  hit.addEventListener("pointermove", (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x; moved += Math.abs(dx) + Math.abs(e.clientY - down.y);
+    if (moved > 6) { hit.setPointerCapture(e.pointerId); hit.style.cursor = "grabbing"; }
+    const v = dx * 4 / Math.max(320, W); drag += v; dragV = v; down.x = e.clientX; down.y = e.clientY;
+  });
+  const up = (e) => { if (!down) return; if (moved < 6 && onClick) onClick(); down = null; hit.style.cursor = "grab"; };
+  hit.addEventListener("pointerup", up); hit.addEventListener("pointercancel", () => { down = null; hit.style.cursor = "grab"; });
+
+  /* run only while the hero is on screen */
+  let visible = true, paused = false, raf = 0, last = performance.now(), t0 = performance.now();
+  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }, { rootMargin: "100px" }); io.observe(stage);
+  const onVis = () => kick(); document.addEventListener("visibilitychange", onVis);
+  function kick() { if (!raf && visible && !paused && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  let lidS = 0, first = true;
+  function frame(now) {
+    raf = 0; if (!visible || paused || document.hidden) return;
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+    // gentle sway that keeps the front of the label in view
+    const sway = REDUCED ? -0.3 : -0.3 + Math.sin(t * 0.32) * 0.5;
+    leanX += (mx - leanX) * Math.min(1, dt * 3); leanY += (my - leanY) * Math.min(1, dt * 3);
+    if (!down) { drag += dragV; dragV *= Math.pow(0.03, dt); drag *= Math.pow(0.55, dt); }
+    jar.rotation.y = sway + leanX * 0.35 + drag;
+    // scroll: as the hero leaves, unscrew the lid and lift it
+    const r = stage.getBoundingClientRect();
+    const p = REDUCED ? 0 : Math.max(0, Math.min(1, -r.top / (H * 0.75)));
+    lidS += (p - lidS) * Math.min(1, dt * 8);
+    const l = ease(lidS);
+    lid.position.set(LID_CLOSED.x, LID_CLOSED.y + l * 0.7, LID_CLOSED.z + l * 0.15);
+    lid.rotation.set(l * 0.08, jar.rotation.y - l * Math.PI * 1.25, -l * 0.18);
+    // camera: framed to the picture, leaning a touch with the mouse, rising slightly to look in as the lid lifts
+    const el2 = 0.1 + leanY * -0.05;
+    const dist = (visH / 2) / TAN;
+    cam.position.set(Math.sin(leanX * 0.06) * dist, lookY + Math.sin(el2) * dist, Math.cos(el2) * dist);
+    cam.lookAt(0, lookY, 0);
+    renderer.render(scene, cam);
+    if (first) { first = false; stage.classList.add("is-3d"); }
+  }
+  kick();
+
+  return {
+    pause() { paused = true; },
+    resume() { paused = false; kick(); },
+    destroy() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("pointermove", onMove); document.removeEventListener("visibilitychange", onVis); stage.classList.remove("is-3d"); hit.style.cursor = ""; hit.style.touchAction = ""; dispose(scene, pm, renderer); },
   };
 }
