@@ -511,6 +511,15 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
 }
 .ing-more{display:inline-flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.5rem;margin-top:1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);border-bottom:1px solid rgba(205,176,122,.35);padding-bottom:.25rem;transition:border-color .3s var(--ease),color .3s var(--ease)}
 .ing-more:hover{color:var(--on-forest);border-color:var(--on-forest)}.ing-more span[aria-hidden]{transition:transform .3s var(--ease-out)}.ing-more:hover span[aria-hidden]{transform:translateX(3px)}
+/* ---- smooth scrolling (Lenis, desktop pointers only) ---- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+/* ---- soft seams: where a dark section meets a light one, the colour melts across the empty padding instead of a hard edge ---- */
+.seam{--seam-h:clamp(4.5rem,11vw,9rem);background-image:linear-gradient(180deg,color-mix(in oklab,var(--seam-from) 100%,transparent) calc(var(--seam-h) * 0),color-mix(in oklab,var(--seam-from) 78%,transparent) calc(var(--seam-h) * 0.12),color-mix(in oklab,var(--seam-from) 56%,transparent) calc(var(--seam-h) * 0.25),color-mix(in oklab,var(--seam-from) 34%,transparent) calc(var(--seam-h) * 0.4),color-mix(in oklab,var(--seam-from) 19%,transparent) calc(var(--seam-h) * 0.55),color-mix(in oklab,var(--seam-from) 9%,transparent) calc(var(--seam-h) * 0.7),color-mix(in oklab,var(--seam-from) 3%,transparent) calc(var(--seam-h) * 0.85),color-mix(in oklab,var(--seam-from) 0%,transparent) calc(var(--seam-h) * 1))}
+/* ---- headline reveals: lines rise from behind a mask ---- */
+.lr{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .16em;margin:0 -.08em -.16em}
+.lr>span{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.lr-in .lr>span{transform:none}
 /* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
@@ -743,7 +752,7 @@ html:has(.j3d[open]){overflow:hidden}
 </div>
 
 <!-- ======= MANIFESTO ======= -->
-<section class="manifesto" id="manifesto">
+<section class="manifesto seam" style="--seam-from:#11231A" id="manifesto">
   <div class="wrap">
     <span class="label">The philosophy</span>
     <p class="big" id="manifestoText">Probiotics add. Antimicrobials remove. Cleanses push. Jamivia starts somewhere quieter: with the foundation.</p>
@@ -755,7 +764,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= INSIDE THE SCOOP ======= -->
-<section class="scoop" id="inside" aria-labelledby="inside-h">
+<section class="scoop seam" style="--seam-from:#E6E5DE" id="inside" aria-labelledby="inside-h">
   <div class="wrap scoop-head">
     <div>
       <span class="label" style="color:var(--gold-soft)">Inside the scoop</span>
@@ -790,7 +799,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= NUMBERS ======= -->
-<section class="numbers" aria-labelledby="num-h">
+<section class="numbers seam" style="--seam-from:#1E392C" aria-labelledby="num-h">
   <div class="wrap">
     <div class="numbers-head">
       <h2 id="num-h">By the <em>numbers.</em></h2>
@@ -933,7 +942,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= STORY ======= -->
-<section class="story" id="story" aria-labelledby="story-h">
+<section class="story seam" style="--seam-from:#E6E5DE" id="story" aria-labelledby="story-h">
   <div class="wrap story-grid">
     <figure class="portrait">
       <img src="img/founder.webp" alt="Dr Mohammed Jameel, dentist and founder of Jamivia, in a white clinical coat" width="960" height="1200" loading="lazy">
@@ -962,7 +971,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= FOR YOU ======= -->
-<section class="foryou" aria-labelledby="fy-h">
+<section class="foryou seam" style="--seam-from:#11231A" aria-labelledby="fy-h">
   <div class="wrap">
     <div class="foryou-head">
       <div><span class="label" style="color:var(--gold)">What it means for you</span><h2 id="fy-h" style="margin-top:1.2rem">His years of searching, <em>your shortcut.</em></h2></div>
@@ -1083,7 +1092,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= WAITLIST ======= -->
-<section class="waitlist" id="waitlist" aria-labelledby="wl-h">
+<section class="waitlist seam" style="--seam-from:#F1F0EA" id="waitlist" aria-labelledby="wl-h">
   <div class="wrap wl-grid">
     <div>
       <span class="label">The waitlist</span>
@@ -1111,7 +1120,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= PRACTITIONERS ======= -->
-<section class="pract" id="practitioners" aria-labelledby="pr-h">
+<section class="pract seam" style="--seam-from:#11231A" id="practitioners" aria-labelledby="pr-h">
   <div class="wrap">
     <div class="box">
       <div>
@@ -1132,7 +1141,7 @@ html:has(.j3d[open]){overflow:hidden}
 </section>
 
 <!-- ======= FOOTER ======= -->
-<footer>
+<footer class="seam" style="--seam-from:#E6E5DE">
   <div class="wrap">
     <div class="f-top">
       <div><p class="tag">Foundation<br><em>before intervention.</em></p></div>
@@ -1551,6 +1560,53 @@ html:has(.j3d[open]){overflow:hidden}
     new IntersectionObserver(function(es){ if (es[0].isIntersecting && !started) { started = true; size(); load(); } }, { rootMargin: "150% 0px" }).observe(sec);
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", function(){ if (!started) return; var s2 = pick(); if (s2 !== set) load(); size(); kick(); });
+  })();
+
+  /* ---- headline reveals: each line rises from behind a mask as it scrolls into view ---- */
+  (function(){
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    var heads = [].slice.call(document.querySelectorAll("main h2, body > section h2, .story h2, .waitlist h2")).filter(function(h, i, a){
+      return a.indexOf(h) === i && !h.closest(".hero,.pour,.j3d,.intro-ov,.manifesto") && h.getBoundingClientRect().top > innerHeight * 0.9; });
+    function wrap(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function(p){ if (!p) return; if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var o = document.createElement("span"), i = document.createElement("span"); o.className = "lr"; i.textContent = p; o.appendChild(i); frag.appendChild(o); });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") wrap(n);
+      });
+    }
+    heads.forEach(function(h){
+      wrap(h);
+      // stagger by line: words on the same line share a delay
+      var tops = [], words = [].slice.call(h.querySelectorAll(".lr"));
+      words.forEach(function(w){ var t = Math.round(w.offsetTop / 8); if (tops.indexOf(t) < 0) tops.push(t); w.firstChild.style.transitionDelay = (tops.indexOf(t) * 110) + "ms"; });
+      var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); h.classList.add("lr-in"); } }, { threshold: 0.35 });
+      io.observe(h);
+    });
+  })();
+
+  /* ---- smooth scrolling on mouse/trackpad devices (phones keep native scrolling) ---- */
+  (function(){
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer: fine)").matches) return;
+    var sc = document.createElement("script"); sc.src = "js/lenis.min.js"; sc.async = true;
+    sc.onload = function(){
+      if (!window.Lenis) return;
+      var lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, smoothWheel: true });
+      window.__lenis = lenis;
+      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      // in-page links glide too, stopping just below the floating nav
+      document.addEventListener("click", function(e){
+        var a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+        var id = a.getAttribute("href"); if (id.length < 2) return; var el = document.querySelector(id); if (!el) return;
+        e.preventDefault(); lenis.scrollTo(el, { offset: id === "#top" ? 0 : -90, duration: 1.4 }); history.pushState(null, "", id);
+      });
+      // pause while the 3D explorer is open
+      var dlg = document.getElementById("j3d");
+      if (dlg) { new MutationObserver(function(){ dlg.open ? lenis.stop() : lenis.start(); }).observe(dlg, { attributes: true, attributeFilter: ["open"] }); }
+    };
+    document.head.appendChild(sc);
   })();
   /* ---- 3D jar viewer (loaded on demand) ---- */
   (function(){

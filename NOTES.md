@@ -232,3 +232,9 @@ Priority order. **Owner** says who has to provide it.
 - Cross-document view transitions (`@view-transition{navigation:auto}`) on every page. Root cross-fades and rises. Shared elements: `ing-<slug>` (dial ingredient name ↔ ingredient page heading ↔ ingredients index card), `jr-<slug>` (homepage journal card ↔ article cover ↔ keep-reading cards), `jv-wm` (wordmark, sub-pages only).
 - view-transition-name must be unique per page, or the browser silently skips the transition.
 - Browsers without support load pages normally. Reduced motion: no animation.
+
+## Share card, smooth scroll, seams, headline reveals (Dec 2026)
+- Favicons (`img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `favicon.ico`) and the share image `img/og-jamivia.jpg` (1200×630, the 3D jar with the new label), built by `tools/brand-assets/build.cjs`. Share tags on every page use absolute https://jamivia.onrender.com URLs; set SITE_URL in Render to the real domain and the server swaps it in automatically.
+- Smooth scrolling: Lenis 1.1.13 (`js/lenis.min.js`), mouse/trackpad only, off for reduced motion. In-page # links glide (offset for the nav). Paused while the 3D explorer is open.
+- Soft seams: `.seam` + `--seam-from` (the previous section's colour) paints an eased oklab fade across the top padding at every dark/light meeting. (A whole-screen colour blend was tried and dropped: it muddied the section being read.)
+- Headline reveals: section h2s rise line by line from a mask when they scroll into view (not the hero, manifesto or pour). Off with reduced motion.
