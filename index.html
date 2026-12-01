@@ -1,4 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}/* ---- 3D jar viewer ---- */
+.view3d{position:absolute;left:1.4rem;bottom:1.4rem;display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-forest);
+  background:rgba(238,235,225,.08);border:1px solid rgba(238,235,225,.28);border-radius:999px;padding:.7rem 1.05rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .16s var(--ease-out)}
+.view3d:hover{background:rgba(238,235,225,.16);border-color:var(--gold-soft)}.view3d:active{transform:scale(.97)}
+.view3d svg{width:18px;height:18px;flex:none}
+.j3d{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--on-forest);
+  background:radial-gradient(60% 55% at 50% 46%,rgba(205,176,122,.2),transparent 70%),linear-gradient(180deg,#16301F,var(--forest-deep));overflow:hidden}
+.j3d::backdrop{background:var(--forest-deep)}
+.j3d[open]{animation:j3dIn .5s var(--ease-out) both}
+@keyframes j3dIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.j3d-stage{position:absolute;inset:clamp(5.5rem,13vh,8rem) 0 calc(7.5rem + env(safe-area-inset-bottom,0px))}.j3d-stage canvas{display:block;width:100%;height:100%}
+.j3d-load{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--on-forest-muted);pointer-events:none}
+.j3d-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:calc(1.4rem + env(safe-area-inset-top,0px)) max(16px,3vw) 0;pointer-events:none}
+.j3d-top .label{color:var(--gold-soft)}.j3d-top h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1;margin:.5rem 0 0}
+.j3d-x{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,235,225,.28);background:rgba(238,235,225,.06);color:var(--on-forest);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .3s var(--ease),transform .16s var(--ease-out)}
+.j3d-x:hover{background:rgba(238,235,225,.14)}.j3d-x:active{transform:scale(.95)}
+.j3d-ui{position:absolute;left:0;right:0;bottom:calc(3rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7rem;padding:0 16px}
+.j3d-views,.j3d-zoom{display:flex;gap:.25rem;padding:.3rem;border-radius:999px;background:rgba(17,35,26,.55);border:1px solid rgba(238,235,225,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.j3d-views button,.j3d-zoom button{font:inherit;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--on-forest-muted);background:none;border:0;border-radius:999px;padding:.7rem 1rem;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.j3d-views button[aria-pressed="true"]{background:var(--on-forest);color:var(--forest-deep)}
+.j3d-views button:not([aria-pressed="true"]):hover,.j3d-zoom button:hover{color:var(--on-forest)}
+.j3d-zoom button{font-size:1.1rem;letter-spacing:0;width:44px;padding:.5rem 0}
+.j3d-lid{padding:.95rem 1.5rem}
+.j3d-note{position:absolute;left:0;right:0;bottom:calc(1rem + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-size:.68rem;letter-spacing:.12em;color:var(--on-forest-muted);padding:0 16px}
+html:has(.j3d[open]){overflow:hidden}
+@media (max-width:640px){.j3d-hint{display:none}.j3d-stage{bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))}.j3d-ui{bottom:calc(2.4rem + env(safe-area-inset-bottom,0px));gap:.5rem}.j3d-views button{padding:.65rem .7rem;letter-spacing:.12em}.j3d-zoom{display:none}}
+</style></head><body>
 <title>Jamivia · The Foundation Formula</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -881,6 +908,7 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
       <span class="badge label">The Foundation Formula</span>
       <img class="j" src="img/jamivia-jar.webp" alt="Jamivia The Foundation Formula jar" width="1424" height="1133" loading="lazy">
       <span class="badge2 mono">348 g<br>30 servings</span>
+      <button class="view3d" type="button" data-open3d aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4"/><path d="M12 2.5v19"/><path d="M17.5 5.2l1.6-1.4.4 2.1"/></svg>View in 3D</button>
     </div>
     <div class="buy">
       <span class="label">The Foundation Formula</span>
@@ -1024,6 +1052,17 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
   <p class="f-giant" aria-hidden="true">JAMIVIA</p>
   <div class="wrap f-base"><span>© 2026 Jamivia Ltd · Registered in England and Wales · Company no. 17418145 · Registered office: 271 Preston Road, Harrow, HA3 0PS</span><span class="made-f"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><use href="#ukflag"/></svg>Designed &amp; made in Britain</span><span><a href="mailto:hello@jamivia.com">hello@jamivia.com</a> · <a href="https://www.instagram.com/jamivia.uk/" rel="noopener">@jamivia.uk</a></span></div>
 </footer>
+
+<dialog class="j3d" id="j3d" aria-labelledby="j3d-h">
+  <div class="j3d-stage" id="j3dStage"><p class="j3d-load" id="j3dLoad">Preparing the jar…</p></div>
+  <header class="j3d-top"><div><span class="label">The Foundation Formula</span><h2 id="j3d-h">Turn it <em>over.</em></h2></div><button class="j3d-x" type="button" id="j3dClose" aria-label="Close the 3D view">×</button></header>
+  <div class="j3d-ui" id="j3dUi">
+    <div class="j3d-views" role="group" aria-label="Turn the jar to"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="nutrition" aria-pressed="false">Nutrition</button><button type="button" data-view="directions" aria-pressed="false">Directions</button></div>
+    <button type="button" class="btn btn-gold j3d-lid" data-lid aria-pressed="false">Open the lid</button>
+    <div class="j3d-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+  </div>
+  <p class="j3d-note"><span class="j3d-hint">Drag to turn · Pinch or scroll to zoom · </span>Illustrative label, final artwork in production</p>
+</dialog>
 
 <aside class="invite" id="invite" aria-labelledby="inv-h" hidden>
   <button class="x" type="button" id="invClose" aria-label="Close">×</button>
@@ -1357,5 +1396,25 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
       .catch(function(e){ m.textContent = e.message || "That didn't go through. Try again in a moment."; });
   });
 })();
+
+  /* ---- 3D jar viewer (loaded on demand) ---- */
+  (function(){
+    var dlg = document.getElementById("j3d"), stage = document.getElementById("j3dStage"), load = document.getElementById("j3dLoad"), unmount = null, opener = null;
+    if (!dlg || typeof dlg.showModal !== "function") { document.querySelectorAll("[data-open3d]").forEach(function(b){ b.hidden = true; }); return; }
+    function open(e){
+      opener = e.currentTarget; dlg.showModal(); load.hidden = false; load.textContent = "Preparing the jar…";
+      import("./js/jar3d.js").then(function(m){ return m.mount(stage, document.getElementById("j3dUi")); })
+        .then(function(u){ unmount = u; load.hidden = true; if (!dlg.open) { u(); unmount = null; } })
+        .catch(function(err){ console.error(err); load.textContent = "The 3D view couldn't load. Please try again."; });
+    }
+    document.querySelectorAll("[data-open3d]").forEach(function(b){ b.addEventListener("click", open); });
+    document.getElementById("j3dClose").addEventListener("click", function(){ dlg.close(); });
+    dlg.addEventListener("close", function(){
+      if (unmount) { unmount(); unmount = null; }
+      dlg.querySelectorAll("[data-view]").forEach(function(o){ o.setAttribute("aria-pressed", o.dataset.view === "front"); });
+      var l = dlg.querySelector("[data-lid]"); l.textContent = "Open the lid"; l.setAttribute("aria-pressed", "false");
+      if (opener) opener.focus();
+    });
+  })();
 </script>
 </body></html>
