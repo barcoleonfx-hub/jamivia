@@ -215,3 +215,9 @@ Priority order. **Owner** says who has to provide it.
 - Linked from each ingredient in the formula dial and the footer ("The six ingredients").
 - Facts to have checked before launch: manufacture routes (fermentation for glutamine, synthesis for glycine, taurine and carnosine) are the industry norm. Confirm G&G's actual suppliers match, and whether the whole formula is vegan. Zinc acetate is ~55 mg per scoop (derived from spec: 4.75 mg/g × 11.6 g).
 - When G&G confirm N-Acetyl Glucosamine, add it here as a seventh page (and check its source/allergen).
+
+## Monogram intro (Dec 2026)
+- Homepage only, first visit per browser session (sessionStorage `jamivia_intro`), never with reduced motion. ~1.9 s: gold outline of the J and leaf draws, fills, JAMIVIA rises, curtain lifts. Click, key or scroll skips it.
+- The hero's own entrance animations are paused behind it and start as it lifts. The 3D hero jar waits until it has finished.
+- Fail-safe: the timers live in an inline script before any other script, and the CSS ends the overlay by itself.
+- Note: all page CSS lives in the main <style> block. Line 1 of index.html is the bare wrapper (the preview copy strips it), so never add styles there.
