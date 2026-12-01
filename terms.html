@@ -49,6 +49,16 @@ footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 article ul{margin:0 0 1.35rem;padding-left:1.2rem;color:#26352C}article li{margin:.3rem 0}.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}.toc a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(238,235,225,.25);border-radius:999px;padding:.5rem .9rem;color:var(--on)}.toc a:hover{border-color:var(--gold-soft)}article h2{scroll-margin-top:84px}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body>
 <header class="bar"><div class="in"><a class="wm" href="index.html">JAMIVIA</a><a class="back" href="index.html">← Back to Jamivia</a></div></header>
 <section class="hero"><div class="in"><span class="tag">Help</span><h1>Terms of sale</h1><p class="dek">How ordering, delivery, subscriptions and returns work.</p>

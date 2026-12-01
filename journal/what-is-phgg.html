@@ -49,10 +49,20 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body>
 <header class="bar"><div class="in"><a class="wm" href="../index.html">JAMIVIA</a><a class="back" href="../index.html#journal">← The journal</a></div></header>
 <section class="hero"><div class="in"><span class="tag">Ingredients</span><h1>What is PHGG, and why does it dissolve almost clear?</h1><p class="dek">Our largest ingredient starts life as a bean grown in India and Pakistan. Here is what happens to it on the way to your glass.</p><p class="meta">3 min read · Jamivia Journal</p></div></section>
-<div class="cover"><div class="in"><img src="../img/journal-phgg.webp" srcset="../img/journal-phgg-600.webp 600w, ../img/journal-phgg.webp 928w" sizes="(max-width: 960px) 100vw, 600px" alt="An open tub of Jamivia powder on travertine, its lid beside it and a bamboo scoop of powder in front" width="928" height="1152" style="object-position:50% 60%;max-width:600px;aspect-ratio:4/5"></div></div>
+<div class="cover"><div class="in"><img style="view-transition-name:jr-what-is-phgg" src="../img/journal-phgg.webp" srcset="../img/journal-phgg-600.webp 600w, ../img/journal-phgg.webp 928w" sizes="(max-width: 960px) 100vw, 600px" alt="An open tub of Jamivia powder on travertine, its lid beside it and a bamboo scoop of powder in front" width="928" height="1152" style="object-position:50% 60%;max-width:600px;aspect-ratio:4/5"></div></div>
 <article>
 <p class="lede">Partially hydrolysed guar gum, PHGG for short, makes up 5 g of every 11.6 g scoop of Jamivia. It is a soluble fibre, and it is the reason the powder is almost invisible in water.</p>
 <h2>From a bean</h2>
@@ -66,6 +76,6 @@ footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 <p>UK guidance is that adults aim for 30 g of fibre a day, from foods such as wholegrains, beans, fruit and vegetables. Most adults eat less than that. A scoop of Jamivia is not a replacement for a varied diet; it is one small, measured part of a day.</p>
 <a class="cta" href="../index.html#inside">See the six ingredients →</a></article>
 <p class="note">This article is for general information. It is not medical advice. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</p>
-<section class="more"><div class="in"><h2>Keep reading</h2><div class="cards"><a class="card" href="gut-lining.html"><div class="ph"><img src="../img/journal-villi-800.webp" alt="" loading="lazy" width="1312" height="816" style="object-position:50% 50%"></div><span>The gut · 4 min read</span><b>The gut lining, explained in five minutes</b></a><a class="card" href="no-probiotics.html"><div class="ph"><img src="../img/journal-stone-600.webp" alt="" loading="lazy" width="928" height="1152" style="object-position:50% 62%"></div><span>Philosophy · 3 min read</span><b>Why there are no probiotics in Jamivia</b></a></div></div></section>
+<section class="more"><div class="in"><h2>Keep reading</h2><div class="cards"><a class="card" href="gut-lining.html"><div class="ph"><img style="view-transition-name:jr-gut-lining" src="../img/journal-villi-800.webp" alt="" loading="lazy" width="1312" height="816" style="object-position:50% 50%"></div><span>The gut · 4 min read</span><b>The gut lining, explained in five minutes</b></a><a class="card" href="no-probiotics.html"><div class="ph"><img style="view-transition-name:jr-no-probiotics" src="../img/journal-stone-600.webp" alt="" loading="lazy" width="928" height="1152" style="object-position:50% 62%"></div><span>Philosophy · 3 min read</span><b>Why there are no probiotics in Jamivia</b></a></div></div></section>
 <footer><div class="in">© 2026 Jamivia · The Foundation Formula · Made in Britain</div></footer>
 </body></html>

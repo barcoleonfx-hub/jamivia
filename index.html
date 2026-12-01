@@ -509,6 +509,15 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
 }
 .ing-more{display:inline-flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.5rem;margin-top:1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);border-bottom:1px solid rgba(205,176,122,.35);padding-bottom:.25rem;transition:border-color .3s var(--ease),color .3s var(--ease)}
 .ing-more:hover{color:var(--on-forest);border-color:var(--on-forest)}.ing-more span[aria-hidden]{transition:transform .3s var(--ease-out)}.ing-more:hover span[aria-hidden]{transform:translateX(3px)}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ---- the pour (scroll-scrubbed film) ---- */
 .pour{position:relative;height:340vh;background:#D9D2C6}
 .pour .pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -1056,15 +1065,15 @@ html:has(.j3d[open]){overflow:hidden}
     </div>
     <div class="j-grid">
       <a class="post" href="journal/gut-lining.html">
-        <div class="ph"><span class="label">The gut · 4 min read</span><img src="img/journal-villi-800.webp" srcset="img/journal-villi-800.webp 800w, img/journal-villi.webp 1312w" sizes="(max-width: 900px) 100vw, 45vw" alt="A macro view of intestinal villi, backlit in warm gold light, with floating particles" width="1312" height="816" loading="lazy"></div>
+        <div class="ph"><span class="label">The gut · 4 min read</span><img style="view-transition-name:jr-gut-lining" src="img/journal-villi-800.webp" srcset="img/journal-villi-800.webp 800w, img/journal-villi.webp 1312w" sizes="(max-width: 900px) 100vw, 45vw" alt="A macro view of intestinal villi, backlit in warm gold light, with floating particles" width="1312" height="816" loading="lazy"></div>
         <div class="post__txt"><h3>The gut lining, explained in five minutes</h3><p>A single layer of cells, folded into millions of tiny fingers, sits between everything you eat and the rest of your body.</p><span class="read">Read the article <span class="arr">→</span></span></div>
       </a>
       <a class="post" href="journal/what-is-phgg.html">
-        <div class="ph"><span class="label">Ingredients · 3 min read</span><img src="img/journal-phgg-600.webp" srcset="img/journal-phgg-600.webp 600w, img/journal-phgg.webp 928w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" alt="An open tub of Jamivia powder on travertine, its lid beside it and a bamboo scoop of powder in front" width="928" height="1152" loading="lazy"></div>
+        <div class="ph"><span class="label">Ingredients · 3 min read</span><img style="view-transition-name:jr-what-is-phgg" src="img/journal-phgg-600.webp" srcset="img/journal-phgg-600.webp 600w, img/journal-phgg.webp 928w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" alt="An open tub of Jamivia powder on travertine, its lid beside it and a bamboo scoop of powder in front" width="928" height="1152" loading="lazy"></div>
         <div class="post__txt"><h3>What is PHGG, and why does it dissolve almost clear?</h3><p>Our largest ingredient starts life as a bean.</p><span class="read">Read the article <span class="arr">→</span></span></div>
       </a>
       <a class="post" href="journal/no-probiotics.html">
-        <div class="ph"><span class="label">Philosophy · 3 min read</span><img src="img/journal-stone-600.webp" srcset="img/journal-stone-600.webp 600w, img/journal-stone.webp 928w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" alt="A Jamivia tub on a travertine plinth with olive-leaf shadows on a limewashed wall" width="928" height="1152" loading="lazy" style="object-position: 50% 62%"></div>
+        <div class="ph"><span class="label">Philosophy · 3 min read</span><img style="view-transition-name:jr-no-probiotics" src="img/journal-stone-600.webp" srcset="img/journal-stone-600.webp 600w, img/journal-stone.webp 928w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" alt="A Jamivia tub on a travertine plinth with olive-leaf shadows on a limewashed wall" width="928" height="1152" loading="lazy" style="object-position: 50% 62%"></div>
         <div class="post__txt"><h3>Why there are no probiotics in Jamivia</h3><p>Add, remove, or neither: the thinking behind the formula.</p><span class="read">Read the article <span class="arr">→</span></span></div>
       </a>
     </div>
@@ -1281,7 +1290,7 @@ html:has(.j3d[open]){overflow:hidden}
       if (x.fibre) chips.splice(1,0,'<b>'+fmt(a*x.fibre)+'</b> fibre');
       return '<li class="step'+(i===active?' on':'')+'" data-i="'+i+'">'+
         '<span class="idx label"><i style="background:var('+x.c+')"></i>'+(i+1)+' of 6 · by weight</span>'+
-        '<h3>'+x.name+'<small>'+x.form+'</small></h3>'+
+        '<h3><span style="display:inline-block;view-transition-name:ing-'+x.slug+'">'+x.name+'</span><small>'+x.form+'</small></h3>'+
         '<p>'+x.text+'</p>'+
         '<div class="row">'+chips.map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("")+'</div>'+
         '<a class="ing-more" href="ingredients/'+x.slug+'.html">What it is, where it comes from <span aria-hidden="true">→</span><span class="sr"> about '+x.name.replace(/<[^>]+>/g,"")+'</span></a></li>';

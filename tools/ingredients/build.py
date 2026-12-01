@@ -221,7 +221,7 @@ def page(n, i):
     full = f'<p class="meta">{i["full"]}</p>' if i.get("full") else ""
     claim_note = "" if i["slug"] == "zinc" else f'<section class="why"><div><span>Why we don\'t say what it does</span><p>{WHY_NOT}</p></div></section>'
     return HEAD.format(title=html.escape(title), desc=html.escape(i["dek"]), css=CSS, ld=ld, back="index.html", backtxt="← All six ingredients") + f'''
-<section class="hero"><div class="in"><div><span class="tag">Ingredient {n + 1} of 6 · by weight</span><h1>{i["name"]}</h1><p class="dek">{html.escape(i["dek"])}</p>{full}</div>{ring(i)}</div></section>
+<section class="hero"><div class="in"><div><span class="tag">Ingredient {n + 1} of 6 · by weight</span><h1><span style="display:inline-block;view-transition-name:ing-{i["slug"]}">{i["name"]}</span></h1><p class="dek">{html.escape(i["dek"])}</p>{full}</div>{ring(i)}</div></section>
 <div class="stats"><div><span>Per scoop</span><b>{i["per"]}</b><small>in 11.6 g</small></div><div><span>Share of scoop</span><b>{i["pct"]}%</b><small>by weight</small></div><div><span>Per tub</span><b>{i["tub"]}</b><small>30 scoops</small></div><div><span>{i["extra"][1]}</span><b>{i["extra"][0]}</b><small>&nbsp;</small></div></div>
 <section class="facts"><h2>At a glance</h2><dl>{facts}</dl></section>
 <article>{i["body"]}<p><b>For everyone:</b> {GENERAL_SAFETY}</p></article>
@@ -231,7 +231,7 @@ def page(n, i):
 
 def index():
     cards = "".join(f'''<a class="ic" href="{i["slug"]}.html"><div class="top"><span>{n + 1} of 6</span><i class="dot" style="background:{i["colour"]}"></i></div>
-<div><b>{i["name"]}</b><p>{html.escape(i["dek"])}</p></div><div class="amt">{i["per"]}</div></a>''' for n, i in enumerate(ING))
+<div><b><span style="display:inline-block;view-transition-name:ing-{i["slug"]}">{i["name"]}</span></b><p>{html.escape(i["dek"])}</p></div><div class="amt">{i["per"]}</div></a>''' for n, i in enumerate(ING))
     desc = "The six ingredients in Jamivia, one by one: what each is, where it comes from, and exactly how much is in every 11.6 g scoop."
     return HEAD.format(title="The six ingredients · Jamivia", desc=desc, css=CSS, ld="", back="../index.html#inside", backtxt="← The formula") + f'''
 <section class="hero"><div class="in" style="grid-template-columns:1fr"><div><span class="tag">The formula, ingredient by ingredient</span><h1>Six ingredients. Nothing hidden.</h1><p class="dek">What each one is, where it comes from, and exactly how much is in every 11.6 g scoop. No proprietary blends, no fillers, no excipients.</p></div></div></section>

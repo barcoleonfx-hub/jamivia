@@ -48,6 +48,16 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 .hero .in{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .ring{width:min(100%,300px);justify-self:center;aspect-ratio:1}
@@ -85,7 +95,7 @@ footer a{color:inherit}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Zinc: what it is, where it comes from, and why 16 mg", "description": "An essential mineral, provided as zinc acetate. The one ingredient in Jamivia with authorised health claims.", "author": {"@type": "Organization", "name": "Jamivia Ltd"}, "publisher": {"@type": "Organization", "name": "Jamivia Ltd"}}</script></head><body>
 <header class="bar"><div class="in"><a class="wm" href="../index.html">JAMIVIA</a><a class="back" href="index.html">← All six ingredients</a></div></header>
 
-<section class="hero"><div class="in"><div><span class="tag">Ingredient 6 of 6 · by weight</span><h1>Zinc</h1><p class="dek">An essential mineral, provided as zinc acetate. The one ingredient in Jamivia with authorised health claims.</p></div><svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><g transform="rotate(-90 150 150)">
+<section class="hero"><div class="in"><div><span class="tag">Ingredient 6 of 6 · by weight</span><h1><span style="display:inline-block;view-transition-name:ing-zinc">Zinc</span></h1><p class="dek">An essential mineral, provided as zinc acetate. The one ingredient in Jamivia with authorised health claims.</p></div><svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><g transform="rotate(-90 150 150)">
 <circle class="bg" cx="150" cy="150" r="120" stroke-width="10"/><circle class="fg" cx="150" cy="150" r="120" stroke-width="10" stroke="#EEEBE1" stroke-dasharray="6.0 754.0"/></g>
 <text x="150" y="152" text-anchor="middle" font-size="58">0.5%</text><text x="150" y="190" text-anchor="middle" font-size="17" style="font-family:Jost;letter-spacing:.2em;fill:#AEB8AE">OF EACH SCOOP</text></svg></div></section>
 <div class="stats"><div><span>Per scoop</span><b>16 mg</b><small>in 11.6 g</small></div><div><span>Share of scoop</span><b>0.5%</b><small>by weight</small></div><div><span>Per tub</span><b>480 mg</b><small>30 scoops</small></div><div><span>NRV per scoop</span><b>160%</b><small>&nbsp;</small></div></div>

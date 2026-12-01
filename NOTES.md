@@ -227,3 +227,8 @@ Priority order. **Owner** says who has to provide it.
 - Captions: One level scoop · Into a glass of water · No sweeteners. No flavourings. · Stir, and that's it. Reduced motion: a still frame plus all four captions.
 - Honesty: the clip ends slightly hazy, not crystal clear. Compare with G&G's real sample before launch.
 - To replace the film: re-export frames with the same names (ffmpeg commands are in the session history: fps=15, libwebp quality ~72).
+
+## Page transitions (Dec 2026)
+- Cross-document view transitions (`@view-transition{navigation:auto}`) on every page. Root cross-fades and rises. Shared elements: `ing-<slug>` (dial ingredient name ↔ ingredient page heading ↔ ingredients index card), `jr-<slug>` (homepage journal card ↔ article cover ↔ keep-reading cards), `jv-wm` (wordmark, sub-pages only).
+- view-transition-name must be unique per page, or the browser silently skips the transition.
+- Browsers without support load pages normally. Reduced motion: no animation.

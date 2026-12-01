@@ -48,6 +48,16 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body>
 <header class="bar"><div class="in"><a class="wm" href="index.html">JAMIVIA</a><a class="back" href="index.html">← Back to Jamivia</a></div></header>
 <section class="hero"><div class="in"><span class="tag">Privacy</span><h1>Privacy policy</h1><p class="dek">What we collect, why, and how to have it removed.</p><p class="meta">Last updated 27 November 2026</p></div></section>

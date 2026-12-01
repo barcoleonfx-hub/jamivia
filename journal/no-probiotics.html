@@ -49,10 +49,20 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body>
 <header class="bar"><div class="in"><a class="wm" href="../index.html">JAMIVIA</a><a class="back" href="../index.html#journal">← The journal</a></div></header>
 <section class="hero"><div class="in"><span class="tag">Philosophy</span><h1>Why there are no probiotics in Jamivia</h1><p class="dek">Probiotics add bacteria. Antimicrobials remove them. We decided to make something that does neither.</p><p class="meta">3 min read · Jamivia Journal</p></div></section>
-<div class="cover"><div class="in"><img src="../img/journal-stone.webp" srcset="../img/journal-stone-600.webp 600w, ../img/journal-stone.webp 928w" sizes="(max-width: 960px) 100vw, 600px" alt="A Jamivia tub on a travertine plinth with olive-leaf shadows on a limewashed wall" width="928" height="1152" style="object-position:50% 62%;max-width:600px;aspect-ratio:4/5"></div></div>
+<div class="cover"><div class="in"><img style="view-transition-name:jr-no-probiotics" src="../img/journal-stone.webp" srcset="../img/journal-stone-600.webp 600w, ../img/journal-stone.webp 928w" sizes="(max-width: 960px) 100vw, 600px" alt="A Jamivia tub on a travertine plinth with olive-leaf shadows on a limewashed wall" width="928" height="1152" style="object-position:50% 62%;max-width:600px;aspect-ratio:4/5"></div></div>
 <article>
 <p class="lede">The gut-health shelf is crowded. Most products set out to change something: to add bacteria, to remove them, or to push the body through a reset. When Dr Mohammed Jameel designed Jamivia, he wanted to start somewhere quieter.</p>
 <h2>Six nutrients, nothing else</h2>
@@ -66,6 +76,6 @@ footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 <p>Every tub is blended, packed and sealed in England, and every batch carries a number that traces it back through manufacture. Probiotics and other products have their place. Jamivia was simply built to be the plain, transparent foundation underneath whatever else you choose.</p>
 <a class="cta" href="../index.html#inside">See the six ingredients →</a></article>
 <p class="note">This article is for general information. It is not medical advice. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</p>
-<section class="more"><div class="in"><h2>Keep reading</h2><div class="cards"><a class="card" href="gut-lining.html"><div class="ph"><img src="../img/journal-villi-800.webp" alt="" loading="lazy" width="1312" height="816" style="object-position:50% 50%"></div><span>The gut · 4 min read</span><b>The gut lining, explained in five minutes</b></a><a class="card" href="what-is-phgg.html"><div class="ph"><img src="../img/journal-phgg-600.webp" alt="" loading="lazy" width="928" height="1152" style="object-position:50% 60%"></div><span>Ingredients · 3 min read</span><b>What is PHGG, and why does it dissolve almost clear?</b></a></div></div></section>
+<section class="more"><div class="in"><h2>Keep reading</h2><div class="cards"><a class="card" href="gut-lining.html"><div class="ph"><img style="view-transition-name:jr-gut-lining" src="../img/journal-villi-800.webp" alt="" loading="lazy" width="1312" height="816" style="object-position:50% 50%"></div><span>The gut · 4 min read</span><b>The gut lining, explained in five minutes</b></a><a class="card" href="what-is-phgg.html"><div class="ph"><img style="view-transition-name:jr-what-is-phgg" src="../img/journal-phgg-600.webp" alt="" loading="lazy" width="928" height="1152" style="object-position:50% 60%"></div><span>Ingredients · 3 min read</span><b>What is PHGG, and why does it dissolve almost clear?</b></a></div></div></section>
 <footer><div class="in">© 2026 Jamivia · The Foundation Formula · Made in Britain</div></footer>
 </body></html>

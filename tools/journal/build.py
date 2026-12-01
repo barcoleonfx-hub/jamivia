@@ -98,10 +98,20 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 """
 
 def page(a, others):
-    cards = "".join(f'''<a class="card" href="{o["slug"]}.html"><div class="ph"><img src="../img/{o["img"]}-{o["sm"]}.webp" alt="" loading="lazy" width="{o["W"]}" height="{o["H"]}" style="object-position:{o["pos"]}"></div><span>{o["tag"]} · {o["mins"]} min read</span><b>{html.escape(o["title"])}</b></a>''' for o in others)
+    cards = "".join(f'''<a class="card" href="{o["slug"]}.html"><div class="ph"><img style="view-transition-name:jr-{o["slug"]}" src="../img/{o["img"]}-{o["sm"]}.webp" alt="" loading="lazy" width="{o["W"]}" height="{o["H"]}" style="object-position:{o["pos"]}"></div><span>{o["tag"]} · {o["mins"]} min read</span><b>{html.escape(o["title"])}</b></a>''' for o in others)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(a["title"])} · Jamivia Journal</title>
@@ -112,7 +122,7 @@ def page(a, others):
 <style>{CSS}</style></head><body>
 <header class="bar"><div class="in"><a class="wm" href="../index.html">JAMIVIA</a><a class="back" href="../index.html#journal">← The journal</a></div></header>
 <section class="hero"><div class="in"><span class="tag">{a["tag"]}</span><h1>{html.escape(a["title"])}</h1><p class="dek">{html.escape(a["dek"])}</p><p class="meta">{a["mins"]} min read · Jamivia Journal</p></div></section>
-<div class="cover"><div class="in"><img src="../img/{a["img"]}.webp" srcset="../img/{a["img"]}-{a["sm"]}.webp {a["sm"]}w, ../img/{a["img"]}.webp {a["W"]}w" sizes="(max-width: 960px) 100vw, {'600px' if a["H"] > a["W"] else '920px'}" alt="{html.escape(a["alt"])}" width="{a["W"]}" height="{a["H"]}" style="object-position:{a["pos"]};{'max-width:600px;aspect-ratio:4/5' if a["H"] > a["W"] else ''}"></div></div>
+<div class="cover"><div class="in"><img style="view-transition-name:jr-{a["slug"]}" src="../img/{a["img"]}.webp" srcset="../img/{a["img"]}-{a["sm"]}.webp {a["sm"]}w, ../img/{a["img"]}.webp {a["W"]}w" sizes="(max-width: 960px) 100vw, {'600px' if a["H"] > a["W"] else '920px'}" alt="{html.escape(a["alt"])}" width="{a["W"]}" height="{a["H"]}" style="object-position:{a["pos"]};{'max-width:600px;aspect-ratio:4/5' if a["H"] > a["W"] else ''}"></div></div>
 <article>{a["body"]}<a class="cta" href="../index.html#inside">See the six ingredients →</a></article>
 <p class="note">This article is for general information. It is not medical advice. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</p>
 <section class="more"><div class="in"><h2>Keep reading</h2><div class="cards">{cards}</div></div></section>

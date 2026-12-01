@@ -48,6 +48,16 @@ footer{background:var(--deep);color:var(--on-muted);font-size:.8rem;line-height:
 footer .in{max-width:1180px;margin:auto;padding:2rem max(16px,4vw)}
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---- page transitions (cross-document view transitions; older browsers just load normally) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+.wm{view-transition-name:jv-wm}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 .hero .in{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .ring{width:min(100%,300px);justify-self:center;aspect-ratio:1}
@@ -87,12 +97,12 @@ footer a{color:inherit}
 
 <section class="hero"><div class="in" style="grid-template-columns:1fr"><div><span class="tag">The formula, ingredient by ingredient</span><h1>Six ingredients. Nothing hidden.</h1><p class="dek">What each one is, where it comes from, and exactly how much is in every 11.6 g scoop. No proprietary blends, no fillers, no excipients.</p></div></div></section>
 <section class="grid6" aria-label="Ingredients"><a class="ic" href="l-glutamine.html"><div class="top"><span>1 of 6</span><i class="dot" style="background:#CDB07A"></i></div>
-<div><b>L-Glutamine</b><p>The joint-largest ingredient in every scoop: a single amino acid, in the same form found in food.</p></div><div class="amt">4.99 g</div></a><a class="ic" href="phgg.html"><div class="top"><span>2 of 6</span><i class="dot" style="background:#7C9080"></i></div>
-<div><b>PHGG</b><p>Partially hydrolysed guar gum: soluble fibre from the cluster bean, processed so it dissolves almost clear.</p></div><div class="amt">4.99 g</div></a><a class="ic" href="glycine.html"><div class="top"><span>3 of 6</span><i class="dot" style="background:#E6DCC4"></i></div>
-<div><b>Glycine</b><p>The smallest amino acid. Its natural, mild sweetness rounds out the blend, so nothing else needs adding.</p></div><div class="amt">999 mg</div></a><a class="ic" href="taurine.html"><div class="top"><span>4 of 6</span><i class="dot" style="background:#A88A57"></i></div>
-<div><b>Taurine</b><p>Found naturally in fish, meat and the human body, and made for supplements without using animals.</p></div><div class="amt">499 mg</div></a><a class="ic" href="l-carnosine.html"><div class="top"><span>5 of 6</span><i class="dot" style="background:#4E6A5A"></i></div>
-<div><b>L-Carnosine</b><p>A small molecule made of two amino acids joined together, found naturally in meat and fish.</p></div><div class="amt">59 mg</div></a><a class="ic" href="zinc.html"><div class="top"><span>6 of 6</span><i class="dot" style="background:#EEEBE1"></i></div>
-<div><b>Zinc</b><p>An essential mineral, provided as zinc acetate. The one ingredient in Jamivia with authorised health claims.</p></div><div class="amt">16 mg</div></a></section>
+<div><b><span style="display:inline-block;view-transition-name:ing-l-glutamine">L-Glutamine</span></b><p>The joint-largest ingredient in every scoop: a single amino acid, in the same form found in food.</p></div><div class="amt">4.99 g</div></a><a class="ic" href="phgg.html"><div class="top"><span>2 of 6</span><i class="dot" style="background:#7C9080"></i></div>
+<div><b><span style="display:inline-block;view-transition-name:ing-phgg">PHGG</span></b><p>Partially hydrolysed guar gum: soluble fibre from the cluster bean, processed so it dissolves almost clear.</p></div><div class="amt">4.99 g</div></a><a class="ic" href="glycine.html"><div class="top"><span>3 of 6</span><i class="dot" style="background:#E6DCC4"></i></div>
+<div><b><span style="display:inline-block;view-transition-name:ing-glycine">Glycine</span></b><p>The smallest amino acid. Its natural, mild sweetness rounds out the blend, so nothing else needs adding.</p></div><div class="amt">999 mg</div></a><a class="ic" href="taurine.html"><div class="top"><span>4 of 6</span><i class="dot" style="background:#A88A57"></i></div>
+<div><b><span style="display:inline-block;view-transition-name:ing-taurine">Taurine</span></b><p>Found naturally in fish, meat and the human body, and made for supplements without using animals.</p></div><div class="amt">499 mg</div></a><a class="ic" href="l-carnosine.html"><div class="top"><span>5 of 6</span><i class="dot" style="background:#4E6A5A"></i></div>
+<div><b><span style="display:inline-block;view-transition-name:ing-l-carnosine">L-Carnosine</span></b><p>A small molecule made of two amino acids joined together, found naturally in meat and fish.</p></div><div class="amt">59 mg</div></a><a class="ic" href="zinc.html"><div class="top"><span>6 of 6</span><i class="dot" style="background:#EEEBE1"></i></div>
+<div><b><span style="display:inline-block;view-transition-name:ing-zinc">Zinc</span></b><p>An essential mineral, provided as zinc acetate. The one ingredient in Jamivia with authorised health claims.</p></div><div class="amt">16 mg</div></a></section>
 <section class="why"><div><span>Why we don't say what they do</span><p>UK law only lets food supplement brands describe effects that have been formally assessed and authorised. For most of the ingredients in Jamivia, none have been authorised yet, so we don't tell you what they do. Instead we tell you what we can stand behind: what each one is, where it comes from, and exactly how much is in every scoop. The exception is zinc: <em>Zinc contributes to normal protein synthesis and has a role in the process of cell division.</em></p></div></section>
 <section class="why"><div><span>Before you start</span><p>Jamivia is a food supplement for adults. If you are pregnant, breastfeeding, taking medication or under medical supervision, speak to your doctor or pharmacist before use. Do not exceed one scoop a day. Start with half a scoop daily, gradually increasing to one full scoop as tolerated.</p></div></section>
 <p class="note">For general information only, not medical advice. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Amounts are taken from our manufacturing specification (JMV02) and every batch is tested before release: <a href="../index.html#integrity">look up your batch</a>.</p>
