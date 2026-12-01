@@ -221,3 +221,9 @@ Priority order. **Owner** says who has to provide it.
 - The hero's own entrance animations are paused behind it and start as it lifts. The 3D hero jar waits until it has finished.
 - Fail-safe: the timers live in an inline script before any other script, and the CSS ends the overlay by itself.
 - Note: all page CSS lives in the main <style> block. Line 1 of index.html is the bare wrapper (the preview copy strips it), so never add styles there.
+
+## The pour (Dec 2026)
+- Scroll-scrubbed film above "Thirty seconds. Once a day.". 135 frames each: `img/pour-d-###.webp` (16:9, desktop, from the Gemini 16:9 clip) and `img/pour-m-###.webp` (phones, from the 9:16 clip, cropped on the right to remove a fingertip). Source 1.0–10 s at 15 fps. ~2.4 MB / 2 MB, loaded only as the section approaches (coarse frames first, then the rest).
+- Captions: One level scoop · Into a glass of water · No sweeteners. No flavourings. · Stir, and that's it. Reduced motion: a still frame plus all four captions.
+- Honesty: the clip ends slightly hazy, not crystal clear. Compare with G&G's real sample before launch.
+- To replace the film: re-export frames with the same names (ffmpeg commands are in the session history: fps=15, libwebp quality ~72).

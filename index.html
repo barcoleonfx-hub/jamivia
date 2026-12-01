@@ -509,6 +509,24 @@ footer{background:var(--forest-deep);color:var(--on-forest-muted);padding-top:cl
 }
 .ing-more{display:inline-flex;width:fit-content;justify-self:start;align-self:flex-start;align-items:center;gap:.5rem;margin-top:1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);border-bottom:1px solid rgba(205,176,122,.35);padding-bottom:.25rem;transition:border-color .3s var(--ease),color .3s var(--ease)}
 .ing-more:hover{color:var(--on-forest);border-color:var(--on-forest)}.ing-more span[aria-hidden]{transition:transform .3s var(--ease-out)}.ing-more:hover span[aria-hidden]{transform:translateX(3px)}
+/* ---- the pour (scroll-scrubbed film) ---- */
+.pour{position:relative;height:340vh;background:#D9D2C6}
+.pour .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pour picture,.pour img.poster,.pour canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pour canvas{opacity:0;transition:opacity .6s var(--ease-out)}.pour.ready canvas{opacity:1}
+.pour .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(241,240,234,.72) 0%,rgba(241,240,234,.35) 30%,rgba(241,240,234,0) 52%),linear-gradient(0deg,rgba(17,35,26,.18),transparent 30%)}
+.pour .copy{position:absolute;left:max(16px,6vw);top:50%;transform:translateY(-50%);width:min(27rem,33vw)}
+.pour .copy .label{color:var(--gold)}
+.pour .cap{position:absolute;left:0;right:0;top:2.6rem;margin:0;font-family:var(--display);font-weight:300;font-size:clamp(2.4rem,4.2vw,4rem);line-height:1.02;color:var(--ink);
+  opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+.pour .cap em{color:var(--gold)}.pour .cap.on{opacity:1;transform:none}
+.pour .meter{position:absolute;left:max(16px,6vw);right:max(16px,6vw);bottom:calc(2rem + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--ink)}
+.pour .meter i{flex:1;height:1px;background:rgba(23,36,29,.18);position:relative;overflow:hidden}.pour .meter i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media (max-width:760px){
+  .pour .shade{background:linear-gradient(180deg,rgba(241,240,234,.82) 0%,rgba(241,240,234,.5) 22%,rgba(241,240,234,0) 40%)}
+  .pour .copy{top:calc(5.5rem + env(safe-area-inset-top,0px));transform:none;width:auto;right:max(16px,6vw)}
+  .pour .cap{font-size:clamp(2.1rem,9vw,2.8rem);top:2.2rem}}
+@media (prefers-reduced-motion:reduce){.pour{height:auto}.pour .pin{position:relative;height:80svh}.pour .cap{position:relative;top:auto;opacity:1;transform:none;margin-top:1rem;font-size:clamp(1.8rem,3.4vw,2.8rem)}.pour .cap+.cap{margin-top:.4rem}.pour .meter{display:none}}
 /* ---- monogram intro (first visit per session) ---- */
 .intro-ov{display:none}
 html.intro .intro-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(55% 50% at 50% 48%,rgba(205,176,122,.12),transparent 70%),var(--forest-deep);
@@ -828,6 +846,26 @@ html:has(.j3d[open]){overflow:hidden}
       </ul>
       <p class="fine">Made in the UK from carefully selected ingredients sourced from trusted suppliers worldwide.</p>
     </div>
+  </div>
+</section>
+
+<!-- ======= THE POUR (scroll-scrubbed film) ======= -->
+<section class="pour" id="pour" aria-label="Preparing a glass of Jamivia">
+  <div class="pin">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/pour-m-075.webp">
+      <img class="poster" style="object-position:40% 50%" src="img/pour-d-075.webp" alt="A bamboo scoop pours fine off-white powder into a glass of water on pale stone, where it swirls and dissolves" loading="lazy" width="1280" height="720">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="copy">
+      <span class="label">The daily ritual</span>
+      <p class="cap on" data-a="0" data-b=".2">One level <em>scoop.</em></p>
+      <p class="cap" data-a=".2" data-b=".48">Into a glass of <em>water.</em></p>
+      <p class="cap" data-a=".48" data-b=".76">No sweeteners. <em>No flavourings.</em></p>
+      <p class="cap" data-a=".76" data-b="1.01">Stir, and <em>that's it.</em></p>
+    </div>
+    <div class="meter" aria-hidden="true"><span class="n">01</span><i><b></b></i><span>04</span></div>
   </div>
 </section>
 
@@ -1445,6 +1483,54 @@ html:has(.j3d[open]){overflow:hidden}
   });
 })();
 
+
+  /* ---- the pour: scroll scrubs a 135-frame film; frames load only as the section approaches ---- */
+  (function(){
+    var sec = document.getElementById("pour"); if (!sec) return;
+    var canvas = sec.querySelector("canvas"), ctx = canvas.getContext("2d"), caps = [].slice.call(sec.querySelectorAll(".cap")),
+        bar = sec.querySelector(".meter b"), num = sec.querySelector(".meter .n");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { caps.forEach(function(c){ c.classList.add("on"); }); return; }
+    var N = 135, frames = [], set = null, cur = -1, target = 0, shown = -1, raf = 0, started = false;
+    function pick(){ return matchMedia("(max-width:760px)").matches ? "m" : "d"; }
+    function src(i){ return "img/pour-" + set + "-" + String(i + 1).padStart(3, "0") + ".webp"; }
+    function load(){
+      set = pick(); frames = new Array(N);
+      // first, a sparse pass so scrubbing works straight away, then fill in every frame
+      var order = []; for (var step = 16; step >= 1; step = step / 2 | 0) { for (var i = 0; i < N; i += step) if (order.indexOf(i) < 0) order.push(i); if (step === 1) break; }
+      var k = 0, active = 0;
+      function next(){ while (active < 6 && k < order.length) { (function(i){ var im = new Image(); active++; im.decoding = "async";
+        im.onload = function(){ frames[i] = im; active--; if (i === 0 || shown < 0) { sec.classList.add("ready"); kick(); } next(); };
+        im.onerror = function(){ active--; next(); }; im.src = src(i); })(order[k++]); } }
+      next();
+    }
+    function nearest(i){ for (var d = 0; d < N; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; } return -1; }
+    function size(){ var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); shown = -1; }
+    function draw(i){
+      var f = nearest(i); if (f < 0 || f === shown) return; shown = f;
+      var im = frames[f], cw = canvas.width, ch = canvas.height, wide = set === "d",
+          s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * (wide ? 1.08 : 1),
+          w = im.naturalWidth * s, h = im.naturalHeight * s,
+          // on wide screens, sit the glass a little right of centre so the captions have the left side to themselves
+          x = wide ? Math.min(0, Math.max(cw - w, cw * 0.57 - w * 0.5)) : (cw - w) / 2;
+      ctx.drawImage(im, x, (ch - h) / 2, w, h);
+    }
+    function progress(){ var r = sec.getBoundingClientRect(), span = r.height - innerHeight; return Math.max(0, Math.min(1, -r.top / span)); }
+    function frame(){
+      raf = 0; var p = progress(); target = p * (N - 1);
+      cur = cur < 0 ? target : cur + (target - cur) * 0.22;   // a touch of easing so fast scrolls stay smooth
+      draw(Math.round(cur));
+      caps.forEach(function(c){ var on = p >= +c.dataset.a && p < +c.dataset.b; c.classList.toggle("on", on); });
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      num.textContent = "0" + Math.min(4, Math.floor(p * 4) + 1);
+      if (Math.abs(target - cur) > 0.3) kick();
+    }
+    function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+    new IntersectionObserver(function(es){ if (es[0].isIntersecting && !started) { started = true; size(); load(); } }, { rootMargin: "150% 0px" }).observe(sec);
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", function(){ if (!started) return; var s2 = pick(); if (s2 !== set) load(); size(); kick(); });
+  })();
   /* ---- 3D jar viewer (loaded on demand) ---- */
   (function(){
     var dlg = document.getElementById("j3d"), stage = document.getElementById("j3dStage"), load = document.getElementById("j3dLoad"), unmount = null, opener = null;
